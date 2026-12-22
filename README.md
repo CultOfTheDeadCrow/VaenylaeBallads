@@ -1,97 +1,62 @@
 # VaenylaeBard
 
-A World of Warcraft addon for [Turtle WoW](https://turtlecraft.gg/) that lets you compose, manage, and perform scripted bardic performances — sequences of chat messages and emotes with configurable timing.
+A World of Warcraft addon for roleplayers who want to play the bard. You write a song as a list of lines, each with its own chat channel, emote and delay, and the addon performs it for you while you watch.
 
----
+Built for WoW 3.3.5a (WotLK) private servers and tested on Faebright WoW.
 
 ## Features
 
-- **Song composer** — create named songs with any number of lines
-- **Per-line control** — set text, channel (SAY / YELL / EMOTE), emote, and delay for each line
-- **Auto & manual playback** — run a performance on a timer or step through it line by line
-- **Live playback display** — see the current and next line during a performance
-- **Pause / resume** — suspend auto playback without losing your place
-- **Flood protection** — enforces a minimum 1.5-second delay between lines
-- **Persistent storage** — songs are saved between sessions via WoW SavedVariables
-
----
+- Write any number of named songs, each with as many lines as you like.
+- Send each line as SAY, YELL or EMOTE, with an optional emote. The emote can be a built-in one like `/bow` or your own `/emote` text.
+- Give each line its own delay. Lines are always at least 1.5 seconds apart, so the server's spam filter doesn't cut you off.
+- Play a song on a timer, or step through it line by line when you need to react to other players.
+- Pause and resume a timed performance without losing your place.
+- The window shows the current and next line while you perform.
+- Songs are saved between sessions.
 
 ## Installation
 
-1. Download or clone this repository.
-2. Copy the `VaenylaeBard` folder into your WoW addons directory:
+1. Download the repository as a ZIP, or clone it.
+2. Rename the folder to `VaenylaeBard`. WoW only loads an addon whose folder name matches its `.toc` file, and the download is called `VaenylaeBallads`.
+3. Move it into your addons folder:
    ```
    World of Warcraft/Interface/AddOns/VaenylaeBard/
    ```
-3. Launch the game and enable **VaenylaeBard** in the AddOn list on the character select screen.
+4. Start the game and enable VaenylaeBard in the AddOns list on the character select screen.
 
-> Requires Turtle WoW (Interface version 11307). Not compatible with retail or other WoW clients.
+### Turtle WoW
 
----
+The addon started on Turtle WoW (1.12.1) and was ported to 3.3.5a in May 2026. The current version does not run on Turtle WoW. For the last Turtle WoW version, download commit [`def7cec`](https://github.com/CultOfTheDeadCrow/VaenylaeBallads/tree/def7cec).
 
-## Usage
+## Writing a song
 
-### Opening the manager
+1. Open the song manager with `/vbard`.
+2. Click Add Song and name it.
+3. Select the song and add lines in the line editor. For each line, set:
+   - the text that goes to chat
+   - the channel: SAY, YELL or EMOTE
+   - an optional emote, and whether it's built in or your own `/emote` text
+   - the delay in seconds before the line plays (1.5 at least)
 
-```
-/vbard
-/vaenylaebard
-```
+## Commands
 
-### Playback commands
-
-| Command | Description |
+| Command | What it does |
 |---|---|
-| `/vbard play` | Start auto playback of the selected song |
-| `/vbard play manual` | Start manual playback (you control each step) |
-| `/vbard next` | Send the next line (manual mode only) |
-| `/vbard stop` | Stop the current performance |
+| `/vbard` or `/vaenylaebard` | Open or close the song manager |
+| `/vbard play` | Play the selected song on its timer |
+| `/vbard play manual` | Play the selected song one line at a time |
+| `/vbard next` | Send the next line (manual mode) |
+| `/vbard stop` | Stop the performance |
+| `/vbard debug` | Turn debug messages on or off |
 
-### Composing a song
-
-1. Open the manager with `/vbard`.
-2. Click **Add Song** and give it a name.
-3. Select the song, then add lines using the line editor.
-4. For each line, set:
-   - **Text** — what gets sent to chat
-   - **Channel** — SAY, YELL, or EMOTE
-   - **Emote** — an optional emote to fire alongside the line
-   - **Emote type** — Built-in WoW emote (`DoEmote`) or custom (`/emote` text)
-   - **Delay** — seconds to wait before this line plays (minimum 1.5s)
-
----
-
-## Slash Commands Reference
-
-| Command | Description |
-|---|---|
-| `/vbard` | Toggle the song manager UI |
-| `/vbard play` | Auto playback |
-| `/vbard play manual` | Manual step playback |
-| `/vbard next` | Advance one line (manual mode) |
-| `/vbard stop` | Stop playback |
-| `/vbard debug` | Toggle debug logging |
-
----
-
-## Project Structure
+## Files
 
 ```
 VaenylaeBard/
-├── VaenylaeBard.lua   # All addon logic and UI
-└── VaenylaeBard.toc   # Addon manifest
+├── VaenylaeBard.lua   # all addon code and UI
+└── VaenylaeBard.toc   # addon manifest (Interface 30300)
 ```
 
----
+## License
 
-## Compatibility
-
-- **Server:** Turtle WoW
-- **Interface:** 11307 (WoW 1.12.1 era)
-- **Language:** Lua 5.0
-
----
-
-## Author
-
-**Vaenylae** — built for Turtle WoW roleplay.
+GPL-3.0. See [LICENSE](LICENSE).
